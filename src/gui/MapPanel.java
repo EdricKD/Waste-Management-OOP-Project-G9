@@ -1,37 +1,45 @@
 package gui;
 
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
+import model.Zone;
 import javax.swing.JPanel;
-import javax.swing.JTextArea;
-import javax.swing.SwingUtilities;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FontMetrics;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.util.ArrayList;
+import java.util.List;
 
+public class MapPanel extends JPanel {   
+    private static final int RADIUS = 18;
+    private static final Color[] ROUTE_COLOURS = {
+        new Color(30, 90, 200), new Color(150, 40, 170), new Color(0, 130, 130)
+    };
 
-public class MapPanel extends JFrame {
-    //--------Attributes--------
-    //private CityMap map;
+    private List<Zone> zones = new ArrayList<>();
+    // each inner list has one route which has the zones in visiting order
+    private List<List<Zone>> routes = new ArrayList<>();
 
-
-    //--------Constructor--------
     public MapPanel() {
-        //this.map = map;
-        setTitle("Map Panel");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setBackground(java.awt.Color.WHITE);
-        setSize(800, 600);
-        setLayout(new BorderLayout());
+        setPreferredSize(new Dimension(600, 450));
+        setBackground(Color.WHITE);
     }
 
-    //--------Methods--------
-    /*  
-    public void setMap(CityMap map) {
+    public void setZones(List<Zone> zones) {
+        this.zones = new ArrayList<>(zones);
+        repaint();  
     }
-    */ 
+
+    public void setRoutes(List<List<Zone>> routes) {
+        this.routes = new ArrayList<>(routes);
+        repaint();
+    }
+
+    public void clearRoutes() {
+        routes.clear();
+        repaint();
+    }
 
 }
- 
