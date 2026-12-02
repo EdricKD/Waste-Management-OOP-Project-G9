@@ -1,22 +1,35 @@
 package model;
 
 public abstract class Truck {
-    //-----Attributes-----
-    private String registrationNumber;
+    private String id;
     private double loadKg;
 
-    //-----Constructors-----
-    public Truck(String registrationNumber, double loadKg) {
-        this.registrationNumber = registrationNumber;
-        this.loadKg = loadKg;
+    public Truck(String id) {
+        this.id = id;
+        this.loadKg = 0;
     }
 
-    //-----Getters-----
-    public String getRegistrationNumber() {return registrationNumber;}
-    public double getLoadKg() {return loadKg;}
+    public String getId() {
+        return id;
+    }
+
+    public double getLoadKg() {
+        return loadKg;
+    }
 
     public abstract double capacityKg();
+
     public abstract double costPerKm();
-    public abstract boolean canLoad(double weight);
-    public abstract void load(double weight);
+
+    public boolean canLoad(double kg) {
+        return kg >= 0 && loadKg + kg <= capacityKg();
+    }
+
+    public void load(double kg) {
+        if (!canLoad(kg)) {
+            throw new IllegalArgumentException("Invalid load or truck capacity exceeded");
+        }
+
+        loadKg += kg;
+    }
 }
