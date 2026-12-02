@@ -13,31 +13,25 @@ import javax.swing.SwingUtilities;
 
 
 public class MapPanel extends JFrame {
+    //--------Attributes--------
+    //private CityMap map;
+
+
+    //--------Constructor--------
     public MapPanel() {
-        this.setTitle("Waste Management Optimization System Project");
-        this.setSize(800,800);
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setResizable(true);
-
-        JPanel panel = new JPanel();
-        JLabel label = new JLabel();
-        JButton button = new JButton("Optimize Routes");
-
-
-        panel.add(new JLabel("Welcome to the Waste Management Optimization System Project"));
-        panel.add(new JLabel("Status here"));
-        panel.add(new JTextArea("Routes"));
-
-        
-
-        panel.setLayout(new BorderLayout());
-        panel.setLayout(new FlowLayout());
-        panel.setLayout(new GridLayout(2, 1));
-
-        //panel.add();
-
-        this.add(panel);
-        this.setVisible(true);
+        //this.map = map;
+        setTitle("Map Panel");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBackground(java.awt.Color.WHITE);
+        setSize(800, 600);
+        setLayout(new BorderLayout());
     }
+
+    //--------Methods--------
+    /*  
+    public void setMap(CityMap map) {
+    }
+    */ 
+
 }
  
