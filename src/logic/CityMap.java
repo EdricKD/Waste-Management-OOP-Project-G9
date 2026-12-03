@@ -12,7 +12,7 @@ import java.util.PriorityQueue;
 
 import model.Zone;
 
-/** The road network: zones are nodes, roads are two-way links weighted by distance. */
+// The road network: zones are nodes, roads are two-way links weighted by distance. 
 public class CityMap {
     private final Map<Zone, List<Zone>> graph = new LinkedHashMap<>();
 
@@ -57,7 +57,7 @@ public class CityMap {
         return null;
     }
 
-    /** Every road once, as a pair of zones. */
+    // Every road once, as a pair of zones. 
     public List<Zone[]> getRoads() {
         List<Zone[]> roads = new ArrayList<>();
         for (Map.Entry<Zone, List<Zone>> entry : graph.entrySet()) {
@@ -70,7 +70,7 @@ public class CityMap {
         return roads;
     }
 
-    /** Shortest path by road distance (Dijkstra). Includes both end zones. */
+    // Shortest path by road distance (Dijkstra). Includes both end zones. 
     public List<Zone> shortestPath(Zone from, Zone to) throws RoutingException {
         requireKnown(from);
         requireKnown(to);
@@ -109,7 +109,7 @@ public class CityMap {
         return new ArrayList<>(path);
     }
 
-    /** Total length of a path in km. */
+    // Total length of a path in km. 
     public double pathDistance(List<Zone> path) {
         double total = 0;
         for (int i = 1; i < path.size(); i++) {
