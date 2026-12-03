@@ -1,0 +1,50 @@
+# Sample data. Positions are approximate (x = east, y = north, in km), for demonstration only.
+ZONE,Kaneshie,0,0
+ZONE,Adabraka,4,1
+ZONE,Osu,7,0
+ZONE,Labone,9,2
+ZONE,Cantonments,10,4
+ZONE,Airport Residential,11,7
+ZONE,Legon,12,12
+ZONE,Dansoman,-5,-3
+ZONE,Tesano,3,5
+ZONE,Achimota,2,9
+
+BIN,Adabraka,B-AD1,1000,950
+BIN,Adabraka,B-AD2,1000,900
+BIN,Osu,B-OS1,1500,1400
+BIN,Osu,B-OS2,1500,1300
+BIN,Osu,B-OS3,1000,300
+BIN,Labone,B-LB1,1000,850
+BIN,Labone,B-LB2,1000,400
+BIN,Cantonments,B-CT1,1500,1450
+BIN,Cantonments,B-CT2,1500,1500
+BIN,Airport Residential,B-AR1,1000,200
+BIN,Airport Residential,B-AR2,1000,300
+BIN,Legon,B-LG1,2000,1900
+BIN,Legon,B-LG2,2000,1800
+BIN,Dansoman,B-DS1,1500,1300
+BIN,Dansoman,B-DS2,1500,1450
+BIN,Tesano,B-TS1,1000,500
+BIN,Tesano,B-TS2,1000,600
+BIN,Achimota,B-AC1,1500,1250
+BIN,Achimota,B-AC2,1500,1300
+
+ROAD,Kaneshie,Adabraka
+ROAD,Adabraka,Osu
+ROAD,Osu,Labone
+ROAD,Labone,Cantonments
+ROAD,Cantonments,Airport Residential
+ROAD,Airport Residential,Legon
+ROAD,Kaneshie,Dansoman
+ROAD,Kaneshie,Tesano
+ROAD,Tesano,Adabraka
+ROAD,Tesano,Achimota
+ROAD,Achimota,Legon
+
+DEPOT,Kaneshie
+TRUCK,COMPACTOR,C1,8000,3.5
+TRUCK,TIPPER,T1,4000,2.0
+TRUCK,TIPPER,T2,4000,2.0
+TRUCK,TIPPER,T3,4000,2.0
+TRUCK,TIPPER,T4,4000,2.0
