@@ -14,15 +14,7 @@ import model.TipperTruck;
 import model.Truck;
 import model.Zone;
 
-/**
- * Saves and loads data as a CSV text file. One record per line:
- *   ZONE,name,x,y
- *   BIN,zoneName,binId,capacityKg,currentKg
- *   ROAD,zoneA,zoneB
- *   DEPOT,zoneName
- *   TRUCK,COMPACTOR|TIPPER|RECYCLING,id,capacityKg,costPerKm
- * Blank lines and lines starting with # are ignored.
- */
+
 public class MapFileManager {
 
     public void saveScenario(CityMap map, Depot depot, String path) throws IOException {
@@ -118,7 +110,7 @@ public class MapFileManager {
         return new Scenario(map, depot);
     }
 
-    /** Saves planned routes as a CSV report. The optimizer knows each route's pickups. */
+    // Saves planned routes as a CSV report. The optimizer knows each route's pickups. 
     public void saveRoutes(List<Route> routes, RouteOptimizer optimizer, String path) throws IOException {
         try (BufferedWriter w = Files.newBufferedWriter(Paths.get(path))) {
             w.write("truckId,type,collectedKg,distanceKm,cost,pickups,path");
