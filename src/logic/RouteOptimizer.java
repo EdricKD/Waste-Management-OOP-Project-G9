@@ -12,15 +12,6 @@ import java.util.Set;
 import model.Truck;
 import model.Zone;
 
-/**
- * Plans routes with a greedy "nearest zone first" method.
- * The biggest truck goes first. Each truck keeps going to the nearest zone
- * whose waste still fits, then returns to the depot.
- * This is a practical method, not a perfect one.
- *
- * Planning only reads the data. It does not change bins or trucks,
- * so Optimize can be clicked again and again.
- */
 public class RouteOptimizer {
     private final List<Zone> unservedZones = new ArrayList<>();
     private final Map<Route, List<Zone>> pickupsByRoute = new HashMap<>();
@@ -69,18 +60,18 @@ public class RouteOptimizer {
         return routes;
     }
 
-    /** Zones that needed pickup but could not be served in the last plan. */
+    // Zones that needed pickup but could not be served in the last plan. 
     public List<Zone> getUnservedZones() {
         return Collections.unmodifiableList(unservedZones);
     }
 
-    /** The zones where this route collects waste (from the last plan). */
+    // The zones where this route collects waste (from the last plan). 
     public List<Zone> getPickups(Route route) {
         List<Zone> picked = pickupsByRoute.get(route);
         return picked == null ? Collections.<Zone>emptyList() : Collections.unmodifiableList(picked);
     }
 
-    /** Total kg this route collects (from the last plan). */
+    // Total kg this route collects (from the last plan). 
     public double getCollectedKg(Route route) {
         Double kg = collectedByRoute.get(route);
         return kg == null ? 0 : kg;
@@ -113,14 +104,14 @@ public class RouteOptimizer {
         return route;
     }
 
-    /** Adds every zone of the path except the first one (the truck is already there). */
+    // Adds every zone of the path except the first one (the truck is already there). 
     private void addPath(Route route, List<Zone> path) {
         for (int i = 1; i < path.size(); i++) {
             route.addStop(path.get(i));
         }
     }
 
-    /** The closest pending zone (by road distance) that fits in the space left, or null. */
+    // The closest pending zone (by road distance) that fits in the space left, or null. 
     private Zone nearestZone(Zone from, double spaceKg, CityMap map, Set<Zone> pending) {
         Zone best = null;
         double bestDistance = Double.POSITIVE_INFINITY;
@@ -132,7 +123,7 @@ public class RouteOptimizer {
             try {
                 d = map.pathDistance(map.shortestPath(from, z));
             } catch (RoutingException e) {
-                continue; // unreachable zone, skip it
+                continue; 
             }
             boolean closer = d < bestDistance - 1e-9;
             boolean tieButFuller = Math.abs(d - bestDistance) <= 1e-9 && best != null
