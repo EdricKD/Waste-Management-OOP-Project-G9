@@ -5,14 +5,14 @@ package model;
 public class Bin implements Collectable {
 
     
-    private static int nextId = 1;      // used to auto-name bins made without an id
+    private static int nextId = 1;      
 
     private final String id;
     private final double capacityKg;
     private double currentKg;
-    private double overflowKg;   // rubbish that did not fit and spilled
+    private double overflowKg;   
 
-    // loading bins from the data file //
+    // loading bins from the data file 
     public Bin(String id, double capacityKg, double currentKg) {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("Bin needs an id");
@@ -29,12 +29,12 @@ public class Bin implements Collectable {
         this.overflowKg = 0;
     }
 
-    // an empty bin with an automatic id like "BIN-1". //
+    // an empty bin with an automatic id like "BIN-1". 
     public Bin(double capacityKg) {
         this("BIN-" + (nextId++), capacityKg, 0);
     }
 
-    // How full the bin is, from 0 to 100. //
+    // How full the bin is, from 0 to 100. 
     public double fillPercent() {
         return (currentKg / capacityKg) * 100.0;
     }
@@ -54,7 +54,7 @@ public class Bin implements Collectable {
         }
     }
 
-    // Empty the bin. Returns how many kg were taken out. //
+    // Empty the bin. Returns how many kg were taken out. 
     public double empty() {
         double taken = currentKg;
         currentKg = 0;
@@ -62,7 +62,7 @@ public class Bin implements Collectable {
         return taken;
     }
 
-    // Take out at most the max Kg and returns kg taken. //
+    // Take out at most the max Kg and returns kg taken. 
     public double emptyUpTo(double maxKg) {
         double taken = Math.min(currentKg, Math.max(0, maxKg));
         currentKg -= taken;
@@ -76,7 +76,7 @@ public class Bin implements Collectable {
     public double getCurrentKg()   { return currentKg; }
 
     @Override
-    public double pendingWaste() {   // required by Collectable
+    public double pendingWaste() {   
         return currentKg;
     }
 }
