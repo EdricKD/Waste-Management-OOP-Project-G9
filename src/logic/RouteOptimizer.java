@@ -60,18 +60,18 @@ public class RouteOptimizer {
         return routes;
     }
 
-    // Zones that needed pickup but could not be served in the last plan. 
+    
     public List<Zone> getUnservedZones() {
         return Collections.unmodifiableList(unservedZones);
     }
 
-    // The zones where this route collects waste (from the last plan). 
+     
     public List<Zone> getPickups(Route route) {
         List<Zone> picked = pickupsByRoute.get(route);
         return picked == null ? Collections.<Zone>emptyList() : Collections.unmodifiableList(picked);
     }
 
-    // Total kg this route collects (from the last plan). 
+     
     public double getCollectedKg(Route route) {
         Double kg = collectedByRoute.get(route);
         return kg == null ? 0 : kg;
@@ -98,20 +98,20 @@ public class RouteOptimizer {
             }
             addPath(route, map.shortestPath(here, depotZone));
         } catch (RoutingException e) {
-            // Cannot happen: roads are two-way and nearestZone only returns reachable zones.
+            
             throw new IllegalStateException(e.getMessage(), e);
         }
         return route;
     }
 
-    // Adds every zone of the path except the first one (the truck is already there). 
+    
     private void addPath(Route route, List<Zone> path) {
         for (int i = 1; i < path.size(); i++) {
             route.addStop(path.get(i));
         }
     }
 
-    // The closest pending zone (by road distance) that fits in the space left, or null. 
+    
     private Zone nearestZone(Zone from, double spaceKg, CityMap map, Set<Zone> pending) {
         Zone best = null;
         double bestDistance = Double.POSITIVE_INFINITY;
