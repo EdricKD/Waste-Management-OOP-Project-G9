@@ -1,6 +1,6 @@
 package logic;
 
-/** A loaded data set: the city map plus the depot (with its fleet). */
+// A loaded data set: the city map plus the depot (with its fleet). 
 public class Scenario {
     private final CityMap map;
     private final Depot depot;
