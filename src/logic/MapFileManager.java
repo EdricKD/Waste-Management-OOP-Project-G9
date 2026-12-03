@@ -110,7 +110,7 @@ public class MapFileManager {
         return new Scenario(map, depot);
     }
 
-    // Saves planned routes as a CSV report. The optimizer knows each route's pickups. 
+
     public void saveRoutes(List<Route> routes, RouteOptimizer optimizer, String path) throws IOException {
         try (BufferedWriter w = Files.newBufferedWriter(Paths.get(path))) {
             w.write("truckId,type,collectedKg,distanceKm,cost,pickups,path");
