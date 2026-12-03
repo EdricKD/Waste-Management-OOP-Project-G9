@@ -1,8 +1,7 @@
 package model;
 
-/**
- * One rubbish bin. It knows its size and how full it is.
- */
+// One rubbish bin. It knows its size and how full it is.
+ 
 public class Bin implements Collectable {
 
     
@@ -40,10 +39,8 @@ public class Bin implements Collectable {
         return (currentKg / capacityKg) * 100.0;
     }
 
-    /**
-     * Put rubbish in the bin. If it doesn't all fit, the bin fills to the top
-     * and the extra is recorded as overflow.
-     */
+    // Put rubbish in the bin. If it doesn't all fit, the bin fills to the top and the extra is recorded as overflow.
+    
     public void addWaste(double kg) {
         if (kg < 0) {
             throw new IllegalArgumentException("Cannot add negative waste");
